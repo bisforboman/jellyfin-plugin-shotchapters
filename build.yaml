@@ -1,7 +1,7 @@
 ---
 name: "Shot Chapters"
 guid: "a021d41c-4b7d-41e1-a024-faac0116f5b6"
-version: "0.3.0.0"
+version: "0.3.1.0"
 targetAbi: "12.0.0.0"
 framework: "net10.0"
 overview: "Chapters from shot cuts for videos without chapters of their own"
@@ -18,6 +18,7 @@ artifacts:
 - "FrameReader.dll"
 - "FFmpeg.AutoGen.dll"
 changelog: >
-  Adds "Guess end credits (test: log only)", off by default: each scan writes a guess of where the end credits are
-  to the server log, and makes no segments. Turning it on scans every video once more. Nothing else changes, and
-  no file is scanned again after the update.
+  Better guesses from "Guess end credits (test: log only)": it now looks for the steady movement of scrolling text and
+  the stillness of text cards, so it finds shorter credits and still passes over long takes. It is still off by
+  default and makes no segments. If you have it on, the next run scans the videos it has already guessed once more;
+  otherwise no file is scanned again after the update.
